@@ -1,23 +1,14 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\NewsAdminController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
-
-Route::get('/', function(){
-    return view('welcome');
-});
-
-// Route::get('/admin/product', [ProductController::class, 'index']) ->name('product.index');
-// Route::get('/admin/product/create', [ProductController::class, 'create']) ->name('product.create');
-// Route::post('/admin/product/create', [ProductController::class, 'store']) ->name('product.store');
-// Route::get('/admin/product/{product}/edit', [ProductController::class, 'edit']) ->name('product.edit');
-// Route::put('/admin/product/{product}/update', [ProductController::class, 'update']) ->name('product.update');
-// Route::delete('/admin/product/{product}/delete', [ProductController::class, 'delete']) ->name('product.delete');
-
-
 
 
 // Login page
@@ -46,30 +37,39 @@ Route::get('/register', [RegisterController::class, 'index'])
 Route::post('/register', [RegisterController::class, 'store'])
     ->name('register.store');
 
-// For Admin Panel
-Route::get('/admin', [AdminController::class,'index'])->name('layouts.admin');
 
-
+//Protected Routes 
 Route::middleware('auth')->group(function () {
 
     Route::get('/admin', [AdminController::class, 'index'])
         ->name('layouts.admin');
 
-    Route::get('/admin/product', [ProductController::class, 'index'])
-        ->name('product.index');
+    Route::get('/admin/news', [NewsAdminController::class, 'index'])
+        ->name('news.index');
 
-    Route::get('/admin/product/create', [ProductController::class, 'create'])
-        ->name('product.create');
+    Route::get('/admin/news/create', [NewsAdminController::class, 'create'])
+        ->name('news.create');
 
-    Route::post('/admin/product/create', [ProductController::class, 'store'])
-        ->name('product.store');
+    Route::post('/admin/news/create', [NewsAdminController::class, 'store'])
+        ->name('news.store');
 
-    Route::get('/admin/product/{product}/edit', [ProductController::class, 'edit'])
-        ->name('product.edit');
+    Route::get('/admin/news/{news}/edit', [NewsAdminController::class, 'edit'])
+        ->name('news.edit');
 
-    Route::put('/admin/product/{product}/update', [ProductController::class, 'update'])
-        ->name('product.update');
+    Route::put('/admin/news/{news}/update', [NewsAdminController::class, 'update'])
+        ->name('news.update');
 
-    Route::delete('/admin/product/{product}/delete', [ProductController::class, 'delete'])
-        ->name('product.delete');
+    Route::delete('/admin/news/{news}/delete', [NewsAdminController::class, 'delete'])
+        ->name('news.delete');
 });
+
+
+
+
+//For News Section Routes
+
+Route::get('/', [NewsController::class, 'index'])->name('home');
+
+Route::get('/about', [AboutController::class,'about'])->name('about');
+Route::get('/contact', [ContactController::class,'contact'])->name('contact');
+

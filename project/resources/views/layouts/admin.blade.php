@@ -15,7 +15,7 @@
     </div>
 
     <nav class="flex-1 px-3 py-4 space-y-1">
-      <a href="{{ route('product.index') }}"
+      <a href="{{ route('news.index') }}"
         class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition
           {{ request()->routeIs('product.*') ? 'bg-indigo-600 text-white' : 'hover:bg-gray-800 text-gray-300' }}">
         📦 Products
