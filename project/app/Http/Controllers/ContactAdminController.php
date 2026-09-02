@@ -10,12 +10,12 @@ class ContactAdminController extends Controller
     {
         $contacts = Contact::latest()->get();
 
-        return view('contacts.contact', ['contacts' => $contacts]);
+        return view('contacts.index', ['contacts' => $contacts]);
     }
 
     public function show(Contact $contact)
     {
-        $contact->update(['is_read' => true]);
+        $contact->update(['read_unread' => true]);
 
         return view('contacts.contact', ['contact' => $contact]);
     }
