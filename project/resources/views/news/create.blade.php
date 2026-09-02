@@ -43,8 +43,8 @@
       </div>
 
       <div>
-        <label for="body" class="block text-sm font-medium text-gray-700 mb-1">Body</label>
-        <textarea id="body" name="body" rows="8" placeholder="Полный текст новости"
+        <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+        <textarea id="description" name="description" rows="8" placeholder="Полный текст новости"
           class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400 resize-none">{{ old('body') }}</textarea>
       </div>
 

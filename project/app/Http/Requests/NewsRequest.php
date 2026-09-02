@@ -23,7 +23,7 @@ class NewsRequest extends FormRequest
     public function rules(): array
     {
         return [
-             'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
             'category' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string'],
             'published_at' => ['nullable', 'date'],

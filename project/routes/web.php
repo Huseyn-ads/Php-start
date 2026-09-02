@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\NewsAdminController;
@@ -61,6 +62,8 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/admin/news/{news}/delete', [NewsAdminController::class, 'delete'])
         ->name('news.delete');
+
+    Route::get('/admin/contact', [ContactAdminController::class,'index'])->name('admin.contact');
 });
 
 
@@ -68,8 +71,18 @@ Route::middleware('auth')->group(function () {
 
 //For News Section Routes
 
+
 Route::get('/', [NewsController::class, 'index'])->name('home');
+Route::get('news/{news:slug}', [NewsController::class,'show'])->name('news.show');
 
 Route::get('/about', [AboutController::class,'about'])->name('about');
 Route::get('/contact', [ContactController::class,'contact'])->name('contact');
+
+
+
+//For News Section Routes in Admin Panel
+Route::post('/contact/create', [ContactController::class,'store'])->name('contact.store');
+Route::get('/admin/contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
+Route::get('/admin/contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
+Route::delete('/admin/contacts/{contact}/delete', [ContactAdminController::class, 'delete'])->name('contacts.delete');
 

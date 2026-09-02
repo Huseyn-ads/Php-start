@@ -27,15 +27,11 @@
           </h2>
 
           <p class="mt-3 text-[#4A4944] text-base leading-relaxed">
-            {{ $featured->excerpt ?? Str::limit(strip_tags($featured->body ?? ''), 160) }}
+            {{ Str::limit(strip_tags($featured->description ?? ''), 160) }}
           </p>
 
           <div class="mt-4 text-xs text-[#6B6B63] flex items-center gap-3">
             <span>{{ optional($featured->published_at)->translatedFormat('j F Y') }}</span>
-            @if ($featured->author ?? null)
-              <span>·</span>
-              <span>{{ $featured->author }}</span>
-            @endif
           </div>
         </a>
       </article>
@@ -90,7 +86,7 @@
             </h4>
 
             <p class="mt-2 text-sm text-[#6B6B63] leading-relaxed">
-              {{ $post->excerpt ?? Str::limit(strip_tags($post->body ?? ''), 90) }}
+              {{ Str::limit(strip_tags($post->description ?? ''), 90) }}
             </p>
 
             <span class="mt-3 block text-xs text-[#6B6B63]">

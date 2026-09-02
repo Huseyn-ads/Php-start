@@ -18,13 +18,13 @@
       <a href="{{ route('news.index') }}"
         class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition
           {{ request()->routeIs('product.*') ? 'bg-indigo-600 text-white' : 'hover:bg-gray-800 text-gray-300' }}">
-        📦 Products
+        📦 News
       </a>
 
       {{-- Заглушки под будущие разделы --}}
-      <span class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-500 cursor-not-allowed">
-        🗂 Categories <span class="text-xs">(soon)</span>
-      </span>
+      <a href="{{ route("admin.contact") }}" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-500">
+        🗂 Contacts 
+       </a>
       <span class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-500 cursor-not-allowed">
         🧾 Orders <span class="text-xs">(soon)</span>
       </span>

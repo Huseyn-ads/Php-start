@@ -27,7 +27,7 @@
         </div>
       @endif
 
-      <form action="" method="POST" class="space-y-5">
+      <form action="{{ route("contact.store") }}" method="POST" class="space-y-5">
         @csrf
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -44,8 +44,8 @@
         </div>
 
         <div>
-          <label for="subject" class="block text-sm font-medium text-[#1A1A18] mb-1">Тема</label>
-          <input type="text" id="subject" name="subject" value="{{ old('subject') }}" placeholder="О чём хотите написать?"
+          <label for="title" class="block text-sm font-medium text-[#1A1A18] mb-1">Тема</label>
+          <input type="text" id="title" name="title" value="{{ old('title') }}" placeholder="О чём хотите написать?"
             class="w-full border border-[#DDD9D0] rounded-lg px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2B4C7E] focus:border-[#2B4C7E] transition">
         </div>
 
