@@ -15,6 +15,6 @@ class ContactController extends Controller
     public function store(RequestContact $request){
         $data = $request->validated();
         Contact::create($data);
-        return redirect(route("contact"));
+        return redirect()->route("contact")->with('success', 'Your Message Sent To Our Contact Group');
     }
 }

@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
 // $seedrs = ["ProductSeeder", "UserSeeder"]
         $this->call(ProductSeeder::class);
         $this->call(UserSeeder::class);
+        $this->call(NewsSeeder::class);
     }
 }

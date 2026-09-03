@@ -8,7 +8,7 @@
   <section class="grid grid-cols-1 lg:grid-cols-3 gap-10 pb-10 border-b border-[#DDD9D0]">
 
     {{-- Featured (lead) story --}}
-    @if ($featured ?? null)
+    @if ($featured ?? null) 
       <article class="lg:col-span-2">
         <a href="{{ route('news.show', $featured->slug) }}" class="block group">
           <div class="aspect-[16/9] bg-[#EDEAE2] rounded-lg overflow-hidden mb-4">
